@@ -26,7 +26,7 @@ appState.examScores=appState.examScores&&typeof appState.examScores=== "object"&
 appState.days.forEach((day,i)=>{day.tasks=day.tasks?.length?day.tasks:[{title:`সকাল: ${routine[i].morning}`,complete:false,solution:"",mark:"",examType:"topic",routineKey:`d${i+1}-m`},{title:`রাত: ${routine[i].night}`,complete:false,solution:"",mark:"",examType:"topic",routineKey:`d${i+1}-n`}];day.dailyPlan=(day.dailyPlan?.length?["ফজর","যোহর","আসর","মাগরিব","এশা"]:["ফজর","যোহর","আসর","মাগরিব","এশা"]).map(title=>({title,complete:!!day.dailyPlan?.find(item=>item.title===title)?.complete}));day.missingTasks=day.missingTasks||[];syncMissingTasks(i+1)});
 
 function toBengaliNumber(value){return String(value).replace(/[0-9]/g,digit=>"০১২৩৪৫৬৭৮৯"[Number(digit)])}
-const firebaseDatabaseUrl="https://study-plan-b7bc4-default-rtdb.firebaseio.com";
+const firebaseDatabaseUrl="https://study-plan-b7bc4-default-rtdb.asia-southeast1.firebasedatabase.app";
 const firebaseApiKey="AIzaSyAwD53RDcQAyrqpXoehrAI_aX-RvMqt2hQ";
 let cloudAccountId=null;
 let cloudSaveTimer=null;
