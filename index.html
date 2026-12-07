@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Goal - BCS Preparation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="login-overlay" id="loginOverlay">
+    <form class="login-card" id="loginForm">
+      <div class="login-brand"><span class="brand-mark">DG</span><span>Daily Goal</span></div>
+      <h1 id="loginTitle">স্বাগতম</h1>
+      <p id="loginDescription">আপনার account দিয়ে workspace খুলুন</p>
+      <label class="login-field">নাম<input id="loginName" autocomplete="name" required placeholder="আপনার নাম"></label>
+      <label class="login-field">PIN<input id="loginPin" type="password" inputmode="numeric" required placeholder="PIN দিন"></label>
+      <div class="login-error" id="loginError"></div>
+      <button class="login-submit" type="submit" id="loginSubmit">প্রবেশ করুন</button>
+      <button class="secondary-submit" type="button" id="accountModeButton">নতুন Account তৈরি করুন</button>
+    </form>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">DG</span><span>Daily<br>Goal</span></div>
+      <nav class="side-nav">
+        <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span><span>Home</span></button>
+        <button class="nav-item" data-view="student"><span class="nav-icon">🎓</span><span>Student Portal</span></button>
+        <button class="nav-item" data-view="analytics"><span class="nav-icon">▥</span><span>Analytics</span></button>
+        <button class="nav-item" data-view="task"><span class="nav-icon">✓</span><span>Task Summary</span></button>
+        <button class="nav-item" data-view="progress"><span class="nav-icon">◷</span><span>Progress</span></button>
+        <button class="nav-item" data-view="exam"><span class="nav-icon">▣</span><span>Exam</span></button>
+        <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span><span>Settings</span></button>
+      </nav>
+      <div class="side-motto">বাপের হোটেলে<br>আর কত খাবি?</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="top-tools">
+          <button class="top-pill" id="dayFilter">দিন ০১</button>
+          <button class="top-pill" id="todayDate">আজ</button>
+          <button class="top-pill" id="studyStreak">🔥 ০ দিন স্ট্রিক</button>
+          <label class="global-search"><span>⌕</span><input id="globalTaskSearch" type="search" placeholder="Task সার্চ করুন"></label>
+        </div>
+        <div class="top-user">
+          <button class="notify-button" id="notifyBtn" aria-label="Notifications">♟</button>
+          <button class="profile-button" id="profileButton" aria-label="Profile"><span id="profileAvatar">T</span></button>
+        </div>
+      </header>
+      <div class="content">
+        <section id="home" class="view active">
+          <div class="dashboard-grid">
+            <div class="center-column">
+              <article class="hero-card">
+                
+                <div class="success-stories">
+                  <div class="success-story"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Muhammad_Yunus_speaking_at_Jamuna_State_Guesthouse%2C_Dhaka_2026-02-16_%28cropped%29.jpg/330px-Muhammad_Yunus_speaking_at_Jamuna_State_Guesthouse%2C_Dhaka_2026-02-16_%28cropped%29.jpg" alt="মুহাম্মদ ইউনূস"><div><strong>মুহাম্মদ ইউনূস</strong><p>“সামাজিক পরিবর্তন মানুষের জীবনে সুযোগ তৈরি করে।”</p></div></div>
+                  <div class="success-story"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/A._P._J._Abdul_Kalam.jpg/330px-A._P._J._Abdul_Kalam.jpg" alt="এ. পি. জে. আব্দুল কালাম"><div><strong>এ. পি. জে. আব্দুল কালাম</strong><p>“স্বপ্ন দেখতে হবে; স্বপ্নই বাস্তবতার জন্ম দেয়।”</p></div></div>
+                  <div class="success-story"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Mother_Teresa_1.jpg/330px-Mother_Teresa_1.jpg" alt="মাদার তেরেসা"><div><strong>মাদার তেরেসা</strong><p>“ছোট কাজটুকু বড় ভালোবাসা দিয়ে করো।”</p></div></div>
+                </div>
+                <h1 class="motion-title"><span class="motion-line motion-line-top">এবার একটা</span><span class="motion-line motion-line-main">চাকরি পেয়ে দেখা!</span></h1>
+
+              </article>
+
+              <article class="card task-card">
+                <div class="card-head"><div class="card-title"><span class="title-check">✓</span><span id="homeDayTitle">দিন ০১ Task</span></div><button class="add-button" id="addTask">＋ Add Task</button></div>
+                <div class="task-table-wrap"><table class="task-table"><thead><tr><th>Task</th><th>Complete</th><th>Job Solution</th><th>Exam</th><th>Mark</th><th></th></tr></thead><tbody id="taskRows"></tbody></table></div>
+              </article>
+
+              <div class="bottom-grid">
+                <article class="card mini-card"><div class="mini-head"><h3>Namaz</h3><button class="add-button" id="addDailyPlan">＋</button></div><div id="dailyPlanList"></div></article>
+                <article class="card mini-card"><div class="mini-head"><h3>Missing Task</h3><button class="add-button" id="addMissingTask">＋</button></div><div id="missingTaskList"></div></article>
+                <article class="card channel-card"><h3>Youtube Motivation</h3><a href="https://www.youtube.com/@10MS" target="_blank" rel="noopener noreferrer"><span class="play-button">▶</span><strong>10 Minute School</strong></a></article>
+              </div>
+            </div>
+
+            <aside class="right-column">
+              <article class="card pomodoro-card"><h3>Pomodoro</h3><div class="pomodoro-ring" id="pomodoroRing"><div><strong id="pomodoroCount">0</strong><span>/4</span></div></div><strong id="pomodoroTime">25:00</strong><div class="pomodoro-actions"><button class="start-button" id="pomodoroStart">▶ Start</button><button class="reset-button" id="pomodoroReset">↻ Reset</button></div></article>
+              <article class="card target-card"><h3>🎯 Daily Target</h3><div class="target-inputs"><label>Target<input id="targetHours" type="number" min="1" max="24" value="4">h</label><label>Today<input id="studyHours" type="number" min="0" max="24" step="0.5" value="1">h</label></div><div class="target-progress"><div id="targetFill"></div></div><strong id="targetPercent">25%</strong></article>
+            </aside>
+          </div>
+        </section>
+
+        <section id="student" class="view"><div class="page-head"><div><h1>Student Portal</h1><p>Study performance, attendance এবং leaderboard</p></div></div><div class="student-grid"><article class="card profile-card"><span class="portal-avatar" id="portalAvatar">T</span><div><h2 id="portalName">Student</h2><p>60-Day Goal</p></div><div class="profile-stats"><div><strong id="portalRank">—</strong><span>Rank</span></div><div><strong id="portalProgress">0%</strong><span>Progress</span></div><div><strong id="portalStreak">0</strong><span>Streak</span></div></div></article><article class="card stat-card"><span class="eyebrow">Attendance</span><div class="ring-small" id="attendanceRing"><strong id="attendancePercent">0%</strong></div></article><article class="card stat-card"><span class="eyebrow">Exam Average</span><h2 id="examAverage">0%</h2><div class="progress-box"><div id="examAverageFill"></div></div></article></div><div class="student-grid lower"><article class="card"><div class="section-title"><h3>Subject Progress</h3></div><div id="subjectProgress"></div></article><article class="card"><div class="section-title"><h3>Leaderboard</h3></div><div id="leaderboardList"></div></article></div><article class="card recent-card"><div class="section-title"><h3>Recent Exams</h3></div><div id="recentExamList"></div></article></section>
+
+        <section id="analytics" class="view"><div class="page-head"><div><h1>Analytics</h1><p>প্রতিদিনের সম্পন্ন কাজ এবং সামগ্রিক অগ্রগতি</p></div></div><div class="analytics-grid"><article class="card"><h3>Daily Completed</h3><div id="dailyCompletedLog"></div></article><article class="card"><h3>Overall Completion</h3><strong class="big-number" id="analyticsOverall">0%</strong><div class="progress-box"><div id="analyticsOverallFill"></div></div></article></div><article class="card chart-card"><h3>60-Day Progress</h3><svg id="overallChart" viewBox="0 0 760 250"></svg></article></section>
+
+        <section id="task" class="view"><div class="page-head"><div><h1>Task Summary</h1><p>আজকের task-এর সংক্ষিপ্ত সারসংক্ষেপ</p></div></div><div class="summary-grid" id="taskBoard"></div></section>
+
+        <section id="progress" class="view"><div class="page-head"><div><h1>Progress</h1><p>দিনভিত্তিক অগ্রগতি</p></div></div><div class="analytics-grid"><article class="card stat-card"><h3>Overall</h3><strong class="big-number" id="progressBig">0%</strong><div class="progress-box"><div id="progressFill"></div></div></article><article class="card stat-card"><h3>Unlocked</h3><strong id="unlockedStat">Day 1</strong><p id="completedStat">0 task complete</p></article></div></section>
+
+        <section id="exam" class="view"><div class="page-head"><div><h1>Exam Performance</h1><p>Job solution ও topic exam-এর আলাদা ফলাফল</p></div></div><div class="exam-grid"><article class="card chart-card"><h3>Job Solution Exam</h3><svg id="jobExamChart" viewBox="0 0 760 260"></svg></article><article class="card chart-card"><h3>Topic Exam</h3><svg id="topicExamChart" viewBox="0 0 760 260"></svg></article></div><article class="card exam-form"><select id="examTypeInput"><option value="topic">Topic Exam</option><option value="job">Job Solution Exam</option></select><input id="examNameInput" value="Daily Exam"><input id="examMarkInput" type="number" min="0" max="100" value="0"><button class="add-button" id="saveExamMark">Save Score</button></article><div id="examTooltip" class="exam-tooltip"></div></section>
+
+        <section id="settings" class="view"><div class="page-head"><div><h1>Settings</h1><p>Workspace preferences</p></div></div><article class="card settings-card"><h3>Reset Workspace</h3><p>সব progress ও exam score reset হবে।</p><button class="reset-button" id="resetProgress">Reset all</button></article></section>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
