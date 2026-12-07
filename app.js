@@ -40,7 +40,10 @@ async function sha256(value){
 async function cloudRequest(path,method="GET",body){
   const url=`${firebaseDatabaseUrl}/${path}.json?apiKey=${encodeURIComponent(firebaseApiKey)}`;
   const response=await fetch(url,{method,headers:body?{"Content-Type":"application/json"}:undefined,body:body?JSON.stringify(body):undefined});
-  if(!response.ok)throw new Error(`Firebase error: ${response.status}`);
+  if(!response.ok){
+    const detail=await response.text();
+    throw new Error(`Firebase HTTP ${response.status}${detail?`: ${detail}`:""}`);
+  }
   return response.json();
 }
 
@@ -168,7 +171,16 @@ loginForm.addEventListener("submit",async event=>{
     }
   }catch(error){
     console.error(error);
-    loginError.textContent="Firebase সংযোগ হয়নি। Database চালু ও rules পরীক্ষা করুন।";
+    const message=error instanceof Error?error.message:String(error);
+    if(message.includes("Firebase HTTP 401")||message.includes("Permission denied")){
+      loginError.textContent="Firebase Database-এর Rules-এ read/write permission নেই।";
+    }else if(message.includes("crypto.subtle")||message.includes("secure context")){
+      loginError.textContent="PIN verification-এর জন্য HTTPS website ব্যবহার করুন।";
+    }else if(message.includes("Failed to fetch")||message.includes("NetworkError")){
+      loginError.textContent="Network/browser Firebase request আটকাচ্ছে। Internet ও browser permission পরীক্ষা করুন।";
+    }else{
+      loginError.textContent=`Firebase error: ${message}`;
+    }
   }finally{
     submit.disabled=false;
   }
